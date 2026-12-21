@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction result</title>
+    <style>
+        body { margin: 0; padding: 4vh 1rem; background: #eff5fa; color: #183151; font: 1rem/1.5 system-ui, sans-serif; }
+        main { max-width: 38rem; margin: auto; padding: clamp(1rem, 4vw, 2rem); background: white; border-radius: 1rem; }
+        img { display: block; max-width: 100%; max-height: 45vh; margin: auto; border-radius: .75rem; }
+        h1 { margin: 1rem 0 0; font-size: 2.5rem; }
+        a { color: #2056bc; }
+        h2 { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+        th, td { padding: .65rem .3rem; text-align: left; border-bottom: 1px solid #dae4ed; }
+        th { background: #eff5fa; }
+    </style>
+</head>
+<body>
+    <main>
+        {# Use the browser URL of the saved photo. #}
+        <img src="{{ prediction.image.url }}" alt="Uploaded photo">
+        {# Show the predicted animal. #}
+        <h1>{{ prediction.label }}</h1>
+        {# Show the model's confidence as a whole percentage. #}
+        <p>Confidence: {{ prediction.confidence_percent }}%</p>
+        {# Look up the named upload route. #}
+        <a href="{% url 'upload' %}">Upload another image</a>
+
+        <h2>Recent predictions</h2>
+        <table>
+            <thead>
+                <tr><th>Label</th><th>Confidence</th><th>When</th></tr>
+            </thead>
+            <tbody>
+                {# Create one row per prediction in the order supplied by the view. #}
+                {% for p in history %}
+                    <tr>
+                        {# Show the saved label. #}
+                        <td>{{ p.label }}</td>
+                        {# Format the confidence as a percentage. #}
+                        <td>{{ p.confidence_percent }}%</td>
+                        {# Show when the prediction was created. #}
+                        <td>{{ p.created_at }}</td>
+                    </tr>
+                {# Finish the history loop. #}
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

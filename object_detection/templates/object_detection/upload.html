@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cat or dog?</title>
+    <style>
+        body { margin: 0; padding: 8vh 1rem; background: #eff5fa; color: #183151; font: 1rem/1.5 system-ui, sans-serif; }
+        main { max-width: 28rem; margin: auto; padding: 2rem; background: white; border-radius: 1rem; }
+        h1 { margin: 0; }
+        label { display: block; margin-top: 2rem; font-weight: bold; }
+        input, button { box-sizing: border-box; width: 100%; padding: 1rem; margin-top: .75rem; border-radius: .6rem; }
+        input { border: 1px dashed #7891aa; background: #f6f9fc; }
+        button { background: #2056bc; color: white; border: none; font: inherit; cursor: pointer; }
+        button:hover { background: #164398; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Cat or dog?</h1>
+        <p>Upload a photo to see which animal the neural network recognizes.</p>
+        <form method="post" enctype="multipart/form-data">
+            {# Include Django's token to protect the form against forged requests. #}
+            {% csrf_token %}
+            <label for="image">Choose a photo</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+            <button type="submit">Classify image</button>
+        </form>
+    </main>
+</body>
+</html>
